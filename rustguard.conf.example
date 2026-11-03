@@ -1,0 +1,23 @@
+# rustguard – Beispielkonfiguration (schlüssel = wert, # leitet Kommentare ein)
+
+# Pflicht: Adressen für UDP und TCP (mehrfach möglich) und der Upstream-Resolver.
+listen = 127.0.0.1:5354
+upstream = 127.0.0.1:53
+
+# Sperr- und Erlaubnislisten (mehrfach möglich).
+#blocklist = /etc/rustguard/lists/hagezi-pro.txt
+#allowlist = /etc/rustguard/allow.txt
+
+# Optional, mit Voreinstellung:
+#block_mode = nxdomain          # nxdomain | null (0.0.0.0 / ::)
+#block_ttl = 300
+#upstream_timeout_ms = 2000
+#workers = 4
+#queue_size = 1024
+#reload_interval_secs = 300
+#min_keep_percent = 50
+#max_tcp_clients = 64
+#tcp_lifetime_secs = 30
+#tcp_max_queries = 100
+#stats_file = /var/run/rustguard.stats
+#stats_interval_secs = 60
