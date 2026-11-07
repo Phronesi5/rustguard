@@ -1,0 +1,31 @@
+#!/bin/sh /etc/rc.common
+# rustguard – DNS-Filter zwischen dnsmasq und dem Upstream (ersetzt AdGuard Home auf dem GL-MT3000).
+# dnsmasq fragt 127.0.0.1#3053 (uci dhcp.@dnsmasq[0].server), rustguard filtert und fragt den Upstream.
+# Listen: jede nicht leere *.txt in /etc/rustguard/lists wird beim Start als Sperrliste eingetragen,
+# fehlende Listen verhindern den Start also nicht. Grundeinstellungen: /etc/rustguard/rustguard.conf
+USE_PROCD=1
+START=98
+STOP=10
+
+BASE=/etc/rustguard
+RUN=/var/run/rustguard
+
+start_service() {
+	mkdir -p "$RUN"
+	chown nobody "$RUN"
+	{
+		cat "$BASE/rustguard.conf"
+		for f in "$BASE"/lists/*.txt; do
+			[ -s "$f" ] && echo "blocklist = $f"
+		done
+		[ -s "$BASE/allow.txt" ] && echo "allowlist = $BASE/allow.txt"
+	} > "$RUN/effective.conf"
+	procd_open_instance
+	procd_set_param command "$BASE/rustguard" --config "$RUN/effective.conf"
+	procd_set_param user nobody
+	procd_set_param respawn 3600 5 0
+	procd_set_param stdout 1
+	procd_set_param stderr 1
+	procd_set_param file "$BASE/rustguard.conf" "$BASE/allow.txt"
+	procd_close_instance
+}

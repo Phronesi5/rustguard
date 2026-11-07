@@ -1,0 +1,2 @@
+# Erlaubt trotz Sperrliste (aus den AdGuard-Benutzerregeln übernommen)
+@@||mullvad.net^
