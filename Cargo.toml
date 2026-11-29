@@ -3,7 +3,7 @@ name = "rustguard"
 version = "0.1.0"
 edition = "2024"
 description = "Schlanker DNS-Filter: blockiert Domains aus Sperrlisten (HaGeZi/AdGuard-Format), reicht den Rest an einen Upstream weiter"
-license = "MIT"
+license = "AGPL-3.0-only"
 publish = false
 
 [dependencies]

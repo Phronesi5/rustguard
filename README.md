@@ -63,3 +63,7 @@ Noch offen:
 - Update-Skript für die Listen
 - OpenWrt-Dienst mit Rückfall auf dnsmasq
 - Parallelbetrieb gegen AdGuard
+
+## Lizenz
+
+AGPL-3.0-only, siehe [LICENSE](LICENSE).
